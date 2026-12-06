@@ -76,7 +76,7 @@ function tick() {
 			}
 			if (game.auto.artifact && (Decimal.gt(getUpgradeEffect("reincarnation", 9), 0) || Decimal.lt(game.artifactBoost, Decimal.mul(getUpgradeEffect("normal", 5), getUpgradeEffect("normal", 6))))) {
 				hasAuto = true;
-				useArtifact();
+				useArtifact(getUpgradeEffect("reincarnation", "14a"));
 			}
 		}
 
@@ -84,7 +84,7 @@ function tick() {
         game.minerSoulPending = Decimal.add(game.minerSoulPending, soulsPending);
     }
 	if (game.auto.upgrade) {
-		let rate = Decimal.add(game.level, 10).log10();
+		let rate = Decimal.add(game.level, 10).log10() * getUpgradeEffect("reincarnation", "12a");
 		autoUpgradeTime += rate * delta;
 		while (rate >= 1) {
 			if (buyUpgrade("normal", "$all")) {
@@ -139,6 +139,21 @@ function attemptOfflineTime(delta) {
 			message.append(`Your companion mined ${format(statsDelta.totalOresMined)} ores, generating $${format(statsDelta.cash)}`);
 			if (statsDelta.artifacts > 0) message.append(`, ${format(statsDelta.artifacts)} artifacts`);
 			if (statsDelta.level > 0) message.append(`, ${format(statsDelta.level)} levels`);
+
+			messages.push(message);
+		}
+	}
+
+	if (game.auto.artifact && Decimal.gt(getUpgradeEffect("reincarnation", 14))) {
+		let prevBoost = game.artifactBoost;
+		let multi = delta * getUpgradeEffect("reincarnation", "14a")
+		useArtifact(multi);
+		let boostDelta = Decimal.sub(game.artifactBoost, prevBoost)
+		if (Decimal.gt(boostDelta, 0)) {
+			let message = document.createElement("p");
+			message.style.textAlign = "start";
+			message.style.fontSize = "2.5vh";
+			message.append(`Artifact boost increased by ${format(boostDelta)}`);
 
 			messages.push(message);
 		}

@@ -140,8 +140,10 @@ function upgradeTool (tool) {
 		updateCurrencies()
 
 		game.currentTool++
-		game.artifactBoost = 0
-		game.artifactUsed = 0
+		if (!getUpgradeEffect("reincarnation", 15)) {
+			game.artifactBoost = 0
+			game.artifactUsed = 0
+		}
 
 		if (tool == currentTool) loadToolScreenInfo()
 		calculateDamage()

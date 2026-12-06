@@ -48,9 +48,10 @@ function updateReincarnationUI() {
 	if (!document.getElementById("minerSoulBreakdownBody").childElementCount) initReincarnationUI();
 
 	for (let item in minerSoulBreakdown) {
+		let text = item == "base" ? "" : "x"
+		text += Decimal.gte(minerSoulBreakdown[item], 1000) ? format(minerSoulBreakdown[item]) : formatWhole(minerSoulBreakdown[item], 1);
 		minerSoulBreakdownItems[item].row.style.display = "";
-		minerSoulBreakdownItems[item].value.innerHTML = 
-			item == "base" ? format(minerSoulBreakdown[item]) : "x" + formatWhole(minerSoulBreakdown[item], 1);
+		minerSoulBreakdownItems[item].value.innerHTML = text;
 	}
 	document.getElementById("minerSoulRate").innerHTML = "+" + format(game.minerSoulRate) + " / hour";
 	document.getElementById("minerSoulsToGet").innerHTML = format(game.minerSoulPending);

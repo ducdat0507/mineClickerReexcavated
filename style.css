@@ -431,6 +431,7 @@ button:hover {
 	position: relative;
 	background: #033;
     box-sizing: border-box;
+	font-size: min(3vh, 5.5vw);
 }
 #minerSoulBreakdown caption {
 	position: absolute;

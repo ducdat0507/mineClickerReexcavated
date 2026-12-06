@@ -21,15 +21,16 @@ function getArtifactGain(stack) {
     return gain;
 }
 
-function useArtifact() {
-	let count = Decimal.min(getUpgradeEffect("normal", 11), game.artifacts);
+function useArtifact(multi = 1) {
+	let count = Decimal.mul(getUpgradeEffect("normal", 11), multi).min(game.artifacts);
 	if (Decimal.gt(count, 0)) {
 		game.artifacts = Decimal.sub(game.artifacts, count);
 		game.artifactUsed = Decimal.add(game.artifactUsed, count);
 
 		let multi = getUpgradeEffect("normal", 5);
 		let maxBoost = getUpgradeEffect("normal", 6)
-		let artifactBoost = 5 * Math.random() * (10 + (1 / Math.random() * (Math.random() * (count - 1) * 2 + 1)))
+		let rand = Decimal.mul(1 / Math.random(), Decimal.sub(count, 1).mul(2).add(1).mul(Math.random())).pow(getUpgradeEffect("reincarnation", "15a"))
+		let artifactBoost = 5 * Math.random() * (10 + rand)
 		if (Decimal.gt(artifactBoost, Decimal.pow(maxBoost, 0.5))) artifactBoost = Decimal.pow(maxBoost, 0.5).mul(artifactBoost).pow(0.5)
 		artifactBoost = Decimal.mul(getUpgradeEffect("normal", 19), game.artifactUsed).div(multi).add(artifactBoost);
 		if (Decimal.gt(artifactBoost, maxBoost)) {

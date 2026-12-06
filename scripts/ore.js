@@ -97,7 +97,7 @@ function updateOreDamageUI(stats) {
 				getUpgradeEffect("reincarnation", 6) ? Infinity : getUpgradeEffect("normal", 9),
 				getUpgradeEffect("normal", 3),
 				getUpgradeEffect("normal", 13),
-				5
+				getUpgradeEffect("normal", "9a")
 			)
 		);
 
@@ -110,7 +110,9 @@ function updateOreDamageUI(stats) {
 				5
 			)
 		);
-		income = Decimal.mul(income, cashMulti);
+		rate = Decimal.div(rate, game.tapTimes);
+		damage = Decimal.mul(damage, game.tapTimes);
+		income = Decimal.mul(income, game.tapTimes).mul(cashMulti);
 
 		switch(game.homeStat) {
 			case "breakRate": 
@@ -263,12 +265,14 @@ function calculateDamage() {
 	game.idleDamage = Decimal.round(game.idleDamage)
 
 	game.tapSpeed = Decimal.gte(game.level, 5) ? getToolDamage("comp") : 0;
+	game.tapTimes = 1 + Math.max(Math.floor((game.currentTool - 24) * getUpgradeEffect("reincarnation", "13b")), 0);
+
 }
 
 function mineOre() {
 	let damage = game.activeDamage;
 	let factors = doFactors(
-		1,
+		game.tapTimes,
 		getUpgradeEffect("normal", 14),
 		getUpgradeEffect("normal", "20a"),
 		getUpgradeEffect("reincarnation", 7) ? Infinity : getUpgradeEffect("normal", 20)

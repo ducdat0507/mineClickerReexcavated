@@ -10,6 +10,7 @@ function initSave() {
 		idleDamage: new Decimal(1),
 		activeDamage: new Decimal(0),
 		tapSpeed: 0,
+		tapTimes: 0,
 
 		lastSave: Date.now(),
 		lastVisualUpdate: Date.now(),
